@@ -1,0 +1,82 @@
+[gd_scene load_steps=7 format=3 uid="uid://blo04l8bq5ipb"]
+
+[ext_resource type="Script" path="res://win2.gd" id="1_3nfcj"]
+[ext_resource type="Texture2D" uid="uid://d24xn5cmmmwwk" path="res://pott.jpg" id="2_yuoug"]
+[ext_resource type="Texture2D" uid="uid://yxt16dqjvk3e" path="res://New Project 23 [2138A86].png" id="3_yjrmy"]
+[ext_resource type="Texture2D" uid="uid://t1c747csmraw" path="res://New Project 23 [A15A943].png" id="4_gyj0i"]
+[ext_resource type="Texture2D" uid="uid://cc1ds3y07jvwg" path="res://New Project 23 [638D6F5].png" id="5_bbtg4"]
+[ext_resource type="AudioStream" uid="uid://d4adwo4u3iyyu" path="res://brass-fanfare-with-timpani-and-winchimes-reverberated-146260.mp3" id="6_appjw"]
+
+[node name="win" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3nfcj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(643, 355.25)
+scale = Vector2(1.66281, 1.81514)
+texture = ExtResource("2_yuoug")
+
+[node name="bg" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = -17.0
+offset_right = 1283.0
+offset_bottom = 722.0
+color = Color(0, 0, 0, 0.345098)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 218.0
+offset_right = 931.0
+offset_bottom = 314.0
+theme_override_font_sizes/font_size = 70
+text = "Kamu Berhasil!"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 817.0
+offset_top = 353.0
+offset_right = 965.0
+offset_bottom = 416.0
+theme_override_font_sizes/font_size = 40
+text = "Next"
+icon = ExtResource("3_yjrmy")
+expand_icon = true
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 581.0
+offset_top = 351.0
+offset_right = 792.0
+offset_bottom = 414.0
+theme_override_font_sizes/font_size = 40
+text = "Replay"
+icon = ExtResource("4_gyj0i")
+expand_icon = true
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 351.0
+offset_right = 552.0
+offset_bottom = 414.0
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+icon = ExtResource("5_bbtg4")
+expand_icon = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_appjw")
+autoplay = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://bjokhsvi7lupb"]
+
+[ext_resource type="Script" path="res://gameOver.gd" id="1_jjmve"]
+[ext_resource type="Texture2D" uid="uid://cb2yo1p36nluu" path="res://New Project 23 [BCFF090].png" id="2_kcgx2"]
+[ext_resource type="Texture2D" uid="uid://cc1ds3y07jvwg" path="res://New Project 23 [638D6F5].png" id="3_ht171"]
+[ext_resource type="AudioStream" uid="uid://b0413fpdrljk4" path="res://mixkit-player-losing-or-failing-2042.wav" id="4_u8mpe"]
+
+[node name="gameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_jjmve")
+
+[node name="bg" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -45.0
+offset_top = -20.0
+offset_right = 1363.0
+offset_bottom = 740.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 232.0
+offset_right = 923.0
+offset_bottom = 328.0
+theme_override_font_sizes/font_size = 70
+text = "Kamu Tertabrak"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 343.0
+offset_right = 766.0
+offset_bottom = 406.0
+theme_override_font_sizes/font_size = 40
+text = "Restart"
+icon = ExtResource("2_kcgx2")
+expand_icon = true
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 580.0
+offset_top = 427.0
+offset_right = 728.0
+offset_bottom = 490.0
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+icon = ExtResource("3_ht171")
+expand_icon = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_u8mpe")
+autoplay = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
