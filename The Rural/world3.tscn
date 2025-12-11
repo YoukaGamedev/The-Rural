@@ -1,24 +1,24 @@
 [gd_scene load_steps=94 format=4 uid="uid://c7qc65pwkj67y"]
 
-[ext_resource type="Script" path="res://world3.gd" id="1_7udip"]
+[ext_resource type="Script" uid="uid://dkkrsgmb8hnf4" path="res://world3.gd" id="1_7udip"]
 [ext_resource type="PackedScene" uid="uid://baoewyl01hg2u" path="res://City.glb" id="2_dx3mi"]
 [ext_resource type="PackedScene" uid="uid://fkp78kx14ups" path="res://pler.tscn" id="3_0x6k6"]
-[ext_resource type="Script" path="res://gameM3.gd" id="3_wxil5"]
+[ext_resource type="Script" uid="uid://bkt4cpbgup0be" path="res://gameM3.gd" id="3_wxil5"]
 [ext_resource type="PackedScene" uid="uid://bgnynoc0qquwx" path="res://object.tscn" id="4_qxuvf"]
 [ext_resource type="PackedScene" uid="uid://drypvh12b05kw" path="res://pause.tscn" id="5_6nq7d"]
-[ext_resource type="Script" path="res://npc3.gd" id="7_xt1c0"]
+[ext_resource type="Script" uid="uid://cv15130lvnuwc" path="res://npc3.gd" id="7_xt1c0"]
 [ext_resource type="PackedScene" uid="uid://b4e438lnkrls8" path="res://Formal Guy.glb" id="8_80yq6"]
 [ext_resource type="PackedScene" uid="uid://dfsw1040hnmcx" path="res://Builder-1.glb" id="9_46nhr"]
-[ext_resource type="Script" path="res://Grandpa.gd" id="9_lqbdi"]
+[ext_resource type="Script" uid="uid://bci4mnhfwxsoi" path="res://Grandpa.gd" id="9_lqbdi"]
 [ext_resource type="PackedScene" uid="uid://dokvg7bp6654e" path="res://Boy Lev 2.glb" id="10_j4k06"]
 [ext_resource type="PackedScene" uid="uid://brlapwfxkq0c6" path="res://Girl Lev 2-1.glb" id="11_lu415"]
-[ext_resource type="Script" path="res://Boy.gd" id="12_bvbku"]
+[ext_resource type="Script" uid="uid://co7mixpex8wqq" path="res://Boy.gd" id="12_bvbku"]
 [ext_resource type="PackedScene" uid="uid://cu3svgcxcnsqe" path="res://Farmer Lev 2-1.glb" id="12_p3lt5"]
 [ext_resource type="PackedScene" uid="uid://d4jxn0rat1kdx" path="res://Grandpa-2.glb" id="13_mt3ig"]
-[ext_resource type="Script" path="res://Girl.gd" id="14_8lem5"]
+[ext_resource type="Script" uid="uid://c4f1hsys1nc2k" path="res://Girl.gd" id="14_8lem5"]
 [ext_resource type="PackedScene" uid="uid://m2u2khc0fpjl" path="res://Sad Woman.glb" id="14_n7f01"]
 [ext_resource type="PackedScene" uid="uid://bdvcsfy03rp24" path="res://Prof-4.glb" id="15_40u0e"]
-[ext_resource type="Script" path="res://Farmer.gd" id="16_hss88"]
+[ext_resource type="Script" uid="uid://bb6ggyso3nq4u" path="res://Farmer.gd" id="16_hss88"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_taakt"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -39,7 +39,6 @@ ambient_light_source = 2
 ambient_light_color = Color(0.529412, 0.529412, 0.529412, 1)
 tonemap_mode = 3
 tonemap_white = 5.06
-ssao_enabled = true
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_awdg2"]
 points = PackedVector3Array(-0.563429, -0.0783467, -0.338117, 1.01956, 0.156272, 0.382263, 0.966566, 0.193284, 0.399896, 0.38227, 0.156284, -1.0198, -0.966435, 0.193284, 0.399896, 0.354094, -0.0561374, 0.944637, 0.944585, -0.0561404, -0.354154, -0.39992, 0.193284, -0.966641, -0.944644, -0.0561378, 0.354147, -0.382368, 0.156288, 1.01985, -0.354174, -0.056138, -0.944641, -1.01992, 0.156294, -0.382371, 0.966566, 0.193284, -0.399896, 0.273119, 0.2269, 0.273168, 0.399842, 0.193284, 0.966641, -0.944644, -0.0561378, -0.354147, 0.944585, -0.0561404, 0.354154, -0.354172, -0.0561374, 0.944637, 0.354096, -0.056138, -0.944641, 0.563497, -0.0783386, 0.338099, -0.273197, 0.2269, -0.273168, -0.39992, 0.193284, 0.966641, 0.399842, 0.193284, -0.966641, -0.966435, 0.193284, -0.399896, 0.338049, -0.0783391, -0.563559, -0.338119, -0.0783357, 0.563547, 0.273119, 0.2269, -0.273168, -0.273197, 0.2269, 0.273168, 1.0198, 0.156291, -0.382355, 0.382258, 0.156282, 1.01976, -0.382355, 0.156286, -1.01981, -1.01961, 0.15627, 0.382252)
@@ -295,7 +294,6 @@ environment = SubResource("Environment_nyoik")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -0.059672, 0.998218, 0, -0.998218, -0.059672, 0, 68.4073, 0)
-shadow_enabled = true
 
 [node name="City" parent="." instance=ExtResource("2_dx3mi")]
 transform = Transform3D(2.7, 0, 0, 0, 2.7, 0, 0, 0, 2.7, 0, 0, 0)
@@ -685,7 +683,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.227175, 2)
 curve = SubResource("Curve3D_rbror")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
-transform = Transform3D(0.0643812, 0, -0.997925, 0, 1, 0, 0.997925, 0, 0.0643812, 5.96568, 0, -5.06494)
+transform = Transform3D(0.06438119, 0, -0.997925, 0, 1, 0, 0.997925, 0, 0.06438119, 5.96568, 0, -5.06494)
 
 [node name="Area3D" type="Area3D" parent="Path3D/PathFollow3D"]
 collision_layer = 4
@@ -705,7 +703,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.227058, -5.56037)
 curve = SubResource("Curve3D_tclac")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D2"]
-transform = Transform3D(0.129339, 0, -0.9916, 0, 1, 0, 0.9916, 0, 0.129339, -9.37451, 0, -8.27275)
+transform = Transform3D(0.12933888, 0, -0.9916, 0, 1, 0, 0.9916, 0, 0.12933888, -9.37451, 0, -8.27275)
 
 [node name="Area3D" type="Area3D" parent="Path3D2/PathFollow3D"]
 collision_layer = 4
@@ -725,7 +723,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0407863, 9.34401)
 curve = SubResource("Curve3D_oxlcq")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D3"]
-transform = Transform3D(0.00909038, 0, -0.999959, 0, 1, 0, 0.999959, 0, 0.00909038, -0.764648, 0, -3.48171)
+transform = Transform3D(0.009090376, 0, -0.99995893, 0, 1, 0, 0.99995893, 0, 0.009090376, -0.764648, 0, -3.48171)
 
 [node name="Area3D" type="Area3D" parent="Path3D3/PathFollow3D"]
 collision_layer = 4
@@ -745,7 +743,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09206, 0.0192084, 8.77795)
 curve = SubResource("Curve3D_cjpr5")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(0.999932, 0, -0.011627, 0, 1, 0, 0.011627, 0, 0.999932, 4.40403, 0, 4.30602)
+transform = Transform3D(0.999932, 0, -0.011627004, 0, 1, 0, 0.011627004, 0, 0.999932, 4.40403, 0, 4.30602)
 
 [node name="Area3D" type="Area3D" parent="Path3D4/PathFollow3D"]
 collision_layer = 4
@@ -765,7 +763,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1762, 0.0414126, -9.04392)
 curve = SubResource("Curve3D_ar7c5")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D5"]
-transform = Transform3D(-0.0830461, 0, -0.996544, 0, 1, 0, 0.996544, 0, -0.0830461, -1.55612, 0, 5.3906)
+transform = Transform3D(-0.08304606, 0, -0.99654377, 0, 1, 0, 0.99654377, 0, -0.08304606, -1.55612, 0, 5.3906)
 
 [node name="Area3D" type="Area3D" parent="Path3D5/PathFollow3D"]
 collision_layer = 4
@@ -785,7 +783,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1238, 0.220364, 11.3223)
 curve = SubResource("Curve3D_d4kmh")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D6"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1.15538, 0, -0.124207)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.15538, 0, -0.124207)
 
 [node name="Area3D" type="Area3D" parent="Path3D6/PathFollow3D"]
 collision_layer = 4
@@ -805,7 +803,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.420897, 13.9168)
 curve = SubResource("Curve3D_px5qh")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D7"]
-transform = Transform3D(-0.999859, 0.00306947, -0.0164964, -1.16415e-10, 0.983126, 0.18293, 0.0167795, 0.182904, -0.982988, 5.29366, 1.10037, 1.33737)
+transform = Transform3D(-0.999859, 0.0030694725, -0.016496371, -1.1641528e-10, 0.983126, 0.18293001, 0.016779497, 0.18290417, -0.98298806, 5.29366, 1.10037, 1.33737)
 
 [node name="Area3D" type="Area3D" parent="Path3D7/PathFollow3D"]
 collision_layer = 4
@@ -825,7 +823,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.197817, -16.819)
 curve = SubResource("Curve3D_61ljp")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D8"]
-transform = Transform3D(0.994504, 0, 0.104695, 0, 1, 0, -0.104695, 0, 0.994504, -21.0371, 0, 1.21456)
+transform = Transform3D(0.994504, 0, 0.104694925, 0, 1, 0, -0.104694925, 0, 0.994504, -21.0371, 0, 1.21456)
 
 [node name="Area3D" type="Area3D" parent="Path3D8/PathFollow3D"]
 collision_layer = 4

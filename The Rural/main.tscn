@@ -1,11 +1,11 @@
 [gd_scene load_steps=33 format=4 uid="uid://en3tc0ah3uew"]
 
 [ext_resource type="Texture2D" uid="uid://bhm0fy36roqmj" path="res://The Rural-01.png" id="1_1x75y"]
-[ext_resource type="Script" path="res://VBoxContainer.gd" id="1_nh2if"]
+[ext_resource type="Script" uid="uid://di1v5ccela4r4" path="res://VBoxContainer.gd" id="1_nh2if"]
 [ext_resource type="Texture2D" uid="uid://dq2ghdn02rfs8" path="res://New Project 23 [C0506FD].png" id="2_1fexu"]
 [ext_resource type="PackedScene" uid="uid://c7h500yr2hk0h" path="res://Village.glb" id="2_iilj5"]
 [ext_resource type="Texture2D" uid="uid://dlvajyoq3altr" path="res://803a1f2849f12dde465ab9143f50187e-removebg-preview.png" id="3_0mm4b"]
-[ext_resource type="Script" path="res://Crickers.gd" id="3_of6h2"]
+[ext_resource type="Script" uid="uid://odqrwo6iceig" path="res://Crickers.gd" id="3_of6h2"]
 [ext_resource type="Texture2D" uid="uid://cc1ds3y07jvwg" path="res://New Project 23 [638D6F5].png" id="4_j8axf"]
 [ext_resource type="AudioStream" uid="uid://du1vsrnrn1o2s" path="res://AllVideo_1722732879435.mp3" id="8_cx3te"]
 
@@ -26,7 +26,6 @@ ambient_light_color = Color(0.529412, 0.529412, 0.529412, 1)
 tonemap_mode = 3
 tonemap_exposure = 0.35
 tonemap_white = 0.5
-ssao_enabled = true
 ssao_radius = 15.64
 ssao_intensity = 15.52
 fog_light_color = Color(0.105882, 0.333333, 0.247059, 1)
@@ -518,7 +517,7 @@ tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.0333333, 1, 0, 0, 0, 1, 0
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rkweb"]
 _data = {
-"Animation": SubResource("Animation_ma21s")
+&"Animation": SubResource("Animation_ma21s")
 }
 
 [sub_resource type="AudioStreamMP3" id="AudioStreamMP3_tjrg4"]
@@ -532,7 +531,6 @@ environment = SubResource("Environment_s16rq")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -0.059672, 0.998218, 0, -0.998218, -0.059672, 0, 9.40728, 0)
-shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(0.864127, -0.274008, 0.422142, -0.0401664, 0.798568, 0.600563, -0.501668, -0.535919, 0.679058, 2.95256, 0.768601, 1.0849)
@@ -647,7 +645,7 @@ skeleton = NodePath("")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Crickers"]
 libraries = {
-"": SubResource("AnimationLibrary_rkweb")
+&"": SubResource("AnimationLibrary_rkweb")
 }
 
 [node name="MarginContainer" type="MarginContainer" parent="."]

@@ -13,6 +13,8 @@ config_version=5
 config/name="The Rural"
 run/main_scene="res://intro.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+run/max_fps=60
+run/low_processor_mode=true
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 config/icon="res://Icon.png"
@@ -24,6 +26,11 @@ window/size/viewport_height=720
 window/size/mode=3
 window/size/borderless=true
 window/stretch/mode="canvas_items"
+window/vsync/vsync_mode=0
+
+[editor]
+
+import/use_multiple_threads=false
 
 [input]
 
@@ -79,11 +86,34 @@ toggle={
 3d_physics/layer_2="Player"
 3d_physics/layer_3="npc"
 
+[navigation]
+
+avoidance/thread_model/avoidance_use_multiple_threads=false
+avoidance/thread_model/avoidance_use_high_priority_threads=false
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
 [rendering]
 
-textures/canvas_textures/default_texture_filter=0
+occlusion_culling/bvh_build_quality=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-anti_aliasing/quality/msaa_2d=3
-anti_aliasing/quality/msaa_3d=3
+textures/vram_compression/import_s3tc_bptc=true
+textures/vram_compression/compress_with_gpu=false
+textures/vram_compression/cache_gpu_compressor=false
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
+global_illumination/gi/use_half_resolution=true
+textures/default_filters/anisotropic_filtering_level=0
+camera/depth_of_field/depth_of_field_bokeh_shape=0
+camera/depth_of_field/depth_of_field_bokeh_quality=0
+environment/ssao/quality=0
+environment/ssil/quality=0
+textures/decals/filter=0
+textures/light_projectors/filter=0
+environment/screen_space_reflection/roughness_quality=0
+environment/subsurface_scattering/subsurface_scattering_quality=0
+environment/volumetric_fog/use_filter=0
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)

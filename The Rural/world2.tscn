@@ -1,22 +1,22 @@
 [gd_scene load_steps=102 format=4 uid="uid://dhx8p0lub1owk"]
 
-[ext_resource type="Script" path="res://world2.gd" id="1_thhr5"]
+[ext_resource type="Script" uid="uid://dltrof1ja5yew" path="res://world2.gd" id="1_thhr5"]
 [ext_resource type="PackedScene" uid="uid://46qc8ta1kc8u" path="res://Village Semi City.glb" id="2_6f8x4"]
-[ext_resource type="Script" path="res://gameM2.gd" id="3_fldnf"]
+[ext_resource type="Script" uid="uid://dflt088ludw3f" path="res://gameM2.gd" id="3_fldnf"]
 [ext_resource type="PackedScene" uid="uid://fkp78kx14ups" path="res://pler.tscn" id="3_ki2ab"]
 [ext_resource type="PackedScene" uid="uid://bgnynoc0qquwx" path="res://object.tscn" id="4_g0bpi"]
 [ext_resource type="PackedScene" uid="uid://drypvh12b05kw" path="res://pause.tscn" id="5_l55ge"]
-[ext_resource type="Script" path="res://npc2.gd" id="7_srsg2"]
+[ext_resource type="Script" uid="uid://bkkvcsi5s0pxv" path="res://npc2.gd" id="7_srsg2"]
 [ext_resource type="PackedScene" uid="uid://cqid72tr1wx6n" path="res://Builder.glb" id="8_ympas"]
 [ext_resource type="PackedScene" uid="uid://d4jxn0rat1kdx" path="res://Grandpa-2.glb" id="9_fpx8k"]
 [ext_resource type="PackedScene" uid="uid://cm5ypqtaq6pgq" path="res://Farmer Lev 2.glb" id="10_1rlf4"]
-[ext_resource type="Script" path="res://Grandpa.gd" id="10_g465i"]
+[ext_resource type="Script" uid="uid://bci4mnhfwxsoi" path="res://Grandpa.gd" id="10_g465i"]
 [ext_resource type="PackedScene" uid="uid://dokvg7bp6654e" path="res://Boy Lev 2.glb" id="11_op8lo"]
 [ext_resource type="PackedScene" uid="uid://c7lxaber2yaen" path="res://Girl Lev 2.glb" id="12_0ugbj"]
-[ext_resource type="Script" path="res://Farmer.gd" id="12_wq35w"]
+[ext_resource type="Script" uid="uid://bb6ggyso3nq4u" path="res://Farmer.gd" id="12_wq35w"]
 [ext_resource type="PackedScene" uid="uid://bdvcsfy03rp24" path="res://Prof-4.glb" id="12_x48u3"]
-[ext_resource type="Script" path="res://Boy.gd" id="13_187l0"]
-[ext_resource type="Script" path="res://Girl.gd" id="15_22p4m"]
+[ext_resource type="Script" uid="uid://co7mixpex8wqq" path="res://Boy.gd" id="13_187l0"]
+[ext_resource type="Script" uid="uid://c4f1hsys1nc2k" path="res://Girl.gd" id="15_22p4m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_p61di"]
 sky_top_color = Color(0, 0.509804, 0.721569, 1)
@@ -726,7 +726,6 @@ text = "Crickers :"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -0.059672, 0.998218, 0, -0.998218, -0.059672, 0, 54.4571, 0)
-shadow_enabled = true
 
 [node name="Object" parent="." instance=ExtResource("4_g0bpi")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -7.549, 1, 16.9014)
@@ -763,7 +762,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34719, 0.244877, 8.50842)
 curve = SubResource("Curve3D_sjbsk")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="jalur"]
-transform = Transform3D(0.0256325, 0, -0.999669, 0, 0.999999, 0, 0.999668, 0, 0.0256326, -1.71158, 0, -7.78005)
+transform = Transform3D(0.02563254, 0, -0.999669, 0, 0.999999, 0, 0.999668, 0, 0.025632566, -1.71158, 0, -7.78005)
 
 [node name="Area3D" type="Area3D" parent="jalur/PathFollow3D"]
 collision_layer = 4
@@ -782,7 +781,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.267887, -6)
 curve = SubResource("Curve3D_064yv")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="jalur2"]
-transform = Transform3D(-0.0384354, 0, -0.999261, 0, 1, 0, 0.999261, 0, -0.0384354, -6.99844, 0, -7.98882)
+transform = Transform3D(-0.038435448, 0, -0.999261, 0, 1, 0, 0.999261, 0, -0.038435448, -6.99844, 0, -7.98882)
 
 [node name="Area3D" type="Area3D" parent="jalur2/PathFollow3D"]
 collision_layer = 4
@@ -801,7 +800,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.133911, 7)
 curve = SubResource("Curve3D_44kms")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="jalur3"]
-transform = Transform3D(0.999096, 0, 0.0425142, 0, 1, 0, -0.0425142, 0, 0.999096, -3.6192, 0, 3.53094)
+transform = Transform3D(0.999096, 0, 0.042514235, 0, 1, 0, -0.042514235, 0, 0.999096, -3.6192, 0, 3.53094)
 
 [node name="Area3D" type="Area3D" parent="jalur3/PathFollow3D"]
 collision_layer = 4
@@ -820,7 +819,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.790323, -14.4914)
 curve = SubResource("Curve3D_x8pcp")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="jalur4"]
-transform = Transform3D(-0.0322419, 0, -0.99948, 0, 1, 0, 0.99948, 0, -0.0322419, -19.0596, -7.15256e-06, -0.547831)
+transform = Transform3D(-0.032241877, 0, -0.99948, 0, 1, 0, 0.99948, 0, -0.032241877, -19.0596, -7.15256e-06, -0.547831)
 
 [node name="Area3D" type="Area3D" parent="jalur4/PathFollow3D"]
 collision_layer = 4
@@ -839,7 +838,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2194, 0.135036, -3.2628)
 curve = SubResource("Curve3D_dsdfn")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="jalur!"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1.6184, 0, -3.43672)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6184, 0, -3.43672)
 
 [node name="Area3D" type="Area3D" parent="jalur!/PathFollow3D"]
 collision_layer = 4
@@ -858,7 +857,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.83059, 0.249387, 14.6175)
 curve = SubResource("Curve3D_7r1af")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="jalur8"]
-transform = Transform3D(0.0803897, -0.000582482, 0.996763, 2.91038e-11, 0.999999, 0.000584374, -0.996764, -4.69775e-05, 0.0803896, 4.81432, 0.00438654, 5.90009)
+transform = Transform3D(0.08038968, -0.00058248226, 0.996763, 2.9103848e-11, 0.999999, 0.0005843738, -0.996764, -4.6977548e-05, 0.0803896, 4.81432, 0.00438654, 5.90009)
 
 [node name="Area3D" type="Area3D" parent="jalur8/PathFollow3D"]
 collision_layer = 4
