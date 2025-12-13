@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://fkp78kx14ups"]
 
-[ext_resource type="Script" path="res://pler.gd" id="1_j37mf"]
+[ext_resource type="Script" uid="uid://oo13wjmlkp8v" path="res://pler.gd" id="1_j37mf"]
 [ext_resource type="PackedScene" uid="uid://bbsnpdbprygep" path="res://scenes/Body.tscn" id="2_t0g8x"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2nrqw"]
@@ -9,8 +9,6 @@ height = 6.56255
 
 [node name="Pler" type="CharacterBody3D" groups=["pler"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-collision_layer = 2
-collision_mask = 7
 script = ExtResource("1_j37mf")
 metadata/_edit_horizontal_guides_ = [1913.0]
 

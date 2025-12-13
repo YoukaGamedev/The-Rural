@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://dwhpkcy0xasxt"]
+
+[ext_resource type="PackedScene" uid="uid://qa7pmelpifbj" path="res://intro.tscn" id="1_i4elq"]
+[ext_resource type="Texture2D" uid="uid://bdncco38tnfg4" path="res://Icon.png" id="2_1y7hu"]
+[ext_resource type="Script" uid="uid://oeqslf0o3ex5" path="res://scenes/intro_2.gd" id="2_nt4xl"]
+
+[node name="intro2" instance=ExtResource("1_i4elq")]
+script = ExtResource("2_nt4xl")
+
+[node name="TextureRect" parent="." index="1"]
+texture = ExtResource("2_1y7hu")
+expand_mode = 1
+
+[node name="AllVideo1722732383568" parent="." index="4"]
+autoplay = false

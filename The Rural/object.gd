@@ -1,19 +1,34 @@
 extends Area3D
 
 @onready var anim = $Crickers/AnimationPlayer
-@onready var game_m = $"../gameM"
-var coins = 0
+var spawn_point: Marker3D
+var spawner
 
 func _ready():
 	anim.play("Animation")
+	body_entered.connect(_on_body_entered)
 
+func connectBodyEntered():
+	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body):
+	# GUNAKAN GROUP, BUKAN NAMA
 	if body.name == "Pler":
 		var tween = create_tween()
+		tween.tween_property(
+			self,
+			"global_position",
+			global_position + Vector3.UP * 2,
+			0.3
+		)
 		
-		tween.tween_property(self, "position", position + Vector3(0, 20, 0), 0.3)
-		tween.tween_property(self, "modulate:a", 0.0, 0.3)
-		game_m._add_coin()
-		
-		tween.tween_callback(self.queue_free)
+		$AudioStreamPlayer.play()
+		await get_tree().create_timer(1.0)
+		tween.tween_callback(_collect)
+	
+	if spawner and spawn_point:
+		spawner.release_point(spawn_point)
+
+func _collect():
+	GameManager.add_coin(1)
+	queue_free()

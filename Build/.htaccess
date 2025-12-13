@@ -1,0 +1,9 @@
+AddType application/wasm .wasm
+AddType application/javascript .js
+
+<IfModule mod_headers.c>
+  Header set Cross-Origin-Opener-Policy "same-origin"
+  Header set Cross-Origin-Embedder-Policy "require-corp"
+</IfModule>
+
+Options -Indexes
