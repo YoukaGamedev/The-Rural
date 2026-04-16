@@ -9,6 +9,9 @@ var speed := 0.1
 func _ready():
 	pause.visible = false
 	
+	# ❌ HAPUS INI
+	# GameManager.load_data()
+	
 	GameManager.level_changed.connect(on_level_changed)
 	update_speed(GameManager.level)
 
@@ -25,14 +28,18 @@ func on_level_changed(level):
 	update_speed(level)
 
 func update_speed(level):
-	speed = base_speed + (level * 0.02) # makin tinggi makin cepat
+	speed = base_speed + (level * 0.02)
 
 func _input(event):
-	if event.is_action_pressed("Pause"):
+	if event.is_action_pressed("Pause") and not event.is_echo():
 		toggle_pause()
 
 func toggle_pause():
 	paused = !paused
 	get_tree().paused = paused
 	pause.visible = paused
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	if paused:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

@@ -1,8 +1,16 @@
 extends Control
 
+@onready var video: VideoStreamPlayer = $VideoStreamPlayer
+
 func _ready():
-	$AnimationPlayer.play("fade in")
-	await get_tree().create_timer(3). timeout
-	$AnimationPlayer.play("fade out")
-	await get_tree().create_timer(3). timeout
-	get_tree().change_scene_to_file("res://scenes/intro_2.tscn")
+	video.play()
+	
+	# Tunggu sampai video selesai
+	video.finished.connect(_on_video_finished)
+
+func _input(event):
+	if event.is_action_pressed("ui_accept"):
+		get_tree().change_scene_to_file("res://main.tscn")
+
+func _on_video_finished():
+	get_tree().change_scene_to_file("res://main.tscn")

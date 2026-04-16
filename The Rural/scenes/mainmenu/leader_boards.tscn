@@ -1,0 +1,120 @@
+[gd_scene load_steps=6 format=3 uid="uid://chmofnrc8esxv"]
+
+[ext_resource type="Script" uid="uid://c5uagwyjk14f6" path="res://scripts/mainmenu/leader_boards.gd" id="1_njs1b"]
+[ext_resource type="Theme" uid="uid://b5kogayy05j1o" path="res://scenes/resources/themes/text.tres" id="2_21555"]
+[ext_resource type="Theme" uid="uid://kmoyi8gddoyj" path="res://scenes/resources/themes/main.tres" id="3_bcn8v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4bkjv"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hk1kq"]
+bg_color = Color(1, 0.627451, 0.18039216, 0.8235294)
+
+[node name="LeaderBoards" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_njs1b")
+
+[node name="Margin" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 83.55554
+offset_top = 47.0
+offset_right = -87.111084
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4bkjv")
+
+[node name="BG" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 375.0
+offset_top = 53.0
+offset_right = -380.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hk1kq")
+
+[node name="Leaderboard" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -217.5
+offset_right = 54.0
+offset_bottom = -194.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_21555")
+theme_override_font_sizes/font_size = 35
+text = "LeaderBoards"
+
+[node name="HighLevel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.0
+offset_top = -76.5
+offset_right = 79.0
+offset_bottom = -37.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_21555")
+theme_override_font_sizes/font_size = 28
+text = "High Level"
+
+[node name="Level" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_right = 40.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_21555")
+theme_override_font_sizes/font_size = 40
+text = "lvl : 10000"
+horizontal_alignment = 1
+
+[node name="BackToMenu" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -58.5
+offset_top = -129.0
+offset_right = 58.5
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_bcn8v")
+theme_override_font_sizes/font_size = 20
+text = "Back"

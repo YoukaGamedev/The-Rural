@@ -1,4 +1,4 @@
-[gd_scene load_steps=97 format=4 uid="uid://en3tc0ah3uew"]
+[gd_scene load_steps=99 format=4 uid="uid://en3tc0ah3uew"]
 
 [ext_resource type="Texture2D" uid="uid://bhm0fy36roqmj" path="res://The Rural-01.png" id="1_1x75y"]
 [ext_resource type="FontFile" uid="uid://ccc3ckwdilkjy" path="res://assets/fonts/BBHHegarty-Regular.ttf" id="1_kek77"]
@@ -9,13 +9,21 @@
 [ext_resource type="Texture2D" uid="uid://dlvajyoq3altr" path="res://803a1f2849f12dde465ab9143f50187e-removebg-preview.png" id="3_0mm4b"]
 [ext_resource type="Script" uid="uid://odqrwo6iceig" path="res://Crickers.gd" id="3_of6h2"]
 [ext_resource type="Texture2D" uid="uid://cc1ds3y07jvwg" path="res://New Project 23 [638D6F5].png" id="4_j8axf"]
+[ext_resource type="Texture2D" uid="uid://cg5l78gt4wws4" path="res://assets/images/leaderboardicon.png" id="7_cegan"]
 [ext_resource type="Script" uid="uid://bw5vf780okas1" path="res://opt.gd" id="8_4c57u"]
-[ext_resource type="FontFile" uid="uid://dqp0cqstgy0g1" path="res://assets/fonts/Roboto/Roboto-Italic-VariableFont_wdth,wght.ttf" id="8_yaehf"]
+[ext_resource type="Texture2D" uid="uid://3rablbi2rpc2" path="res://assets/images/crediticon.png" id="8_82xsv"]
 [ext_resource type="Theme" uid="uid://b5kogayy05j1o" path="res://scenes/resources/themes/text.tres" id="9_efxa6"]
+[ext_resource type="PackedScene" uid="uid://cbx3ykhx5aca2" path="res://scenes/mainmenu/credit.tscn" id="10_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://w4wtwsxlb34l" path="res://Boy.glb" id="12_dg77c"]
 [ext_resource type="PackedScene" uid="uid://deg3aay573jj5" path="res://Girl.glb" id="12_ycdy4"]
-[ext_resource type="AudioStream" uid="uid://33ehxogv84wl" path="res://assets/sfx/mixkit-select-click-1109.wav" id="15_vivmo"]
-[ext_resource type="AudioStream" uid="uid://bjcu5w67n30qq" path="res://assets/sfx/mixkit-modern-technology-select-3124.wav" id="16_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://chmofnrc8esxv" path="res://scenes/mainmenu/leader_boards.tscn" id="13_getpj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vivmo"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg77c"]
 content_margin_left = 4.0
@@ -29,7 +37,7 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycdy4"]
-bg_color = Color(0.49030864, 1, 0.5458057, 1)
+bg_color = Color(0, 0.80784315, 0.1764706, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w48qg"]
 bg_color = Color(7.123351e-06, 0.9697992, 0.3217706, 1)
@@ -5190,6 +5198,19 @@ loop = true
 
 [node name="main" type="Node"]
 
+[node name="Margin" type="Panel" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 83.55554
+offset_top = 47.0
+offset_right = -87.111084
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vivmo")
+
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="Menu" type="Control" parent="UI"]
@@ -5207,28 +5228,56 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 391.0
+offset_top = -14.0
 offset_right = -411.0
+offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.77254903)
 
-[node name="Label" type="Label" parent="UI/Menu"]
+[node name="Logos" type="TextureRect" parent="UI/Menu"]
+show_behind_parent = true
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -75.5
-offset_top = -23.0
-offset_right = 75.5
+offset_left = -208.0
+offset_top = -18.0
+offset_right = 208.0
+offset_bottom = 398.0
 grow_horizontal = 2
+texture = ExtResource("1_1x75y")
+expand_mode = 1
+
+[node name="Brand" type="Label" parent="UI/Menu"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 94.0
+offset_top = -83.0
+offset_right = 265.0
+offset_bottom = -60.0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("1_kek77")
 text = "Game By TheOcean"
 
+[node name="Version" type="Label" parent="UI/Menu"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -274.0
+offset_top = -85.0
+offset_right = -103.0
+offset_bottom = -62.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_kek77")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Menu"]
-top_level = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -5236,9 +5285,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -118.51196
-offset_top = -98.5
+offset_top = -87.0
 offset_right = 118.51196
-offset_bottom = 98.5
+offset_bottom = 201.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
@@ -5260,51 +5309,26 @@ text = "Option"
 icon = ExtResource("3_0mm4b")
 expand_icon = true
 
+[node name="LeaderBoards" type="Button" parent="UI/Menu/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_5vw27")
+text = "HighLVL"
+icon = ExtResource("7_cegan")
+expand_icon = true
+
+[node name="Credit" type="Button" parent="UI/Menu/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_5vw27")
+text = "Credit"
+icon = ExtResource("8_82xsv")
+expand_icon = true
+
 [node name="quit" type="Button" parent="UI/Menu/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("2_5vw27")
 text = "Quit"
 icon = ExtResource("4_j8axf")
 expand_icon = true
-
-[node name="TextureRect" type="TextureRect" parent="UI/Menu"]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -208.0
-offset_top = -93.0
-offset_right = 208.0
-offset_bottom = 323.0
-grow_horizontal = 2
-texture = ExtResource("1_1x75y")
-expand_mode = 1
-
-[node name="Label2" type="Label" parent="UI/Menu"]
-layout_mode = 0
-offset_left = 131.0
-offset_top = 549.0
-offset_right = 1166.0
-offset_bottom = 624.0
-theme_override_fonts/font = ExtResource("8_yaehf")
-text = "Game Design & 3D Artist : Yudistira P
-Programer : Rizal AR
-3D Artist & Sound Design : Agung G
-"
-horizontal_alignment = 1
-
-[node name="Label3" type="Label" parent="UI/Menu"]
-layout_mode = 0
-offset_left = 132.0
-offset_top = 508.0
-offset_right = 1167.0
-offset_bottom = 536.0
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 20
-text = "Develover:
-"
-horizontal_alignment = 1
 
 [node name="Settings" type="Control" parent="UI"]
 visible = false
@@ -5317,11 +5341,11 @@ grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="UI/Settings"]
 layout_mode = 0
-offset_left = 82.0
+offset_left = 101.0
 offset_top = 155.0
-offset_right = 1204.0
-offset_bottom = 463.0
-color = Color(0.08798819, 0.26399475, 0.16756955, 1)
+offset_right = 1175.0
+offset_bottom = 525.0
+color = Color(1, 0.627451, 0.18039216, 0.8235294)
 
 [node name="opt" type="VBoxContainer" parent="UI/Settings"]
 layout_mode = 1
@@ -5331,21 +5355,18 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -517.5
-offset_top = -231.0
+offset_top = -191.0
 offset_right = 517.5
-offset_bottom = 181.0
+offset_bottom = 149.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 13
+theme_override_constants/separation = 34
 script = ExtResource("8_4c57u")
 
 [node name="Label2" type="Label" parent="UI/Settings/opt"]
 layout_mode = 2
 theme = ExtResource("9_efxa6")
-text = "
-
-Volume :
-"
+text = "Volume :"
 
 [node name="volume" type="HSlider" parent="UI/Settings/opt"]
 layout_mode = 2
@@ -5354,8 +5375,8 @@ theme_override_styles/slider = SubResource("StyleBoxFlat_dg77c")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ycdy4")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_w48qg")
 value = 10.0
-tick_count = 9
-ticks_position = 3
+tick_count = 10
+ticks_position = 2
 
 [node name="mute" type="CheckBox" parent="UI/Settings/opt"]
 layout_mode = 2
@@ -5364,8 +5385,7 @@ text = "Mute"
 [node name="Label4" type="Label" parent="UI/Settings/opt"]
 layout_mode = 2
 theme = ExtResource("9_efxa6")
-text = "
-Graphic:"
+text = "Graphic:"
 
 [node name="reso" type="OptionButton" parent="UI/Settings/opt"]
 layout_mode = 2
@@ -5378,17 +5398,32 @@ popup/item_1/id = 1
 popup/item_2/text = "HD"
 popup/item_2/id = 2
 
-[node name="Label3" type="Label" parent="UI/Settings/opt"]
+[node name="Apply" type="Button" parent="UI/Settings/opt"]
 layout_mode = 2
-text = "
+text = "Apply Screen"
 
-"
-
-[node name="back" type="Button" parent="UI/Settings/opt"]
-layout_mode = 2
+[node name="back" type="Button" parent="UI/Settings"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -69.75
+offset_top = -132.0
+offset_right = 69.75
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 0
 theme = ExtResource("2_5vw27")
 theme_override_font_sizes/font_size = 20
 text = "Back"
+
+[node name="Credit" parent="UI" instance=ExtResource("10_2cqfq")]
+visible = false
+
+[node name="LeaderBoards" parent="UI" instance=ExtResource("13_getpj")]
+visible = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_s16rq")
@@ -7132,20 +7167,24 @@ transform = Transform3D(0.8083699, -0.2059465, 0.5514746, 1.2402598e-08, 0.93680
 stream = SubResource("AudioStreamMP3_tjrg4")
 autoplay = true
 
-[node name="Click" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("15_vivmo")
-
-[node name="mouseEnter" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("16_2cqfq")
-
 [connection signal="mouse_entered" from="UI/Menu/VBoxContainer/play" to="UI/Menu/VBoxContainer" method="_on_play_mouse_entered"]
 [connection signal="pressed" from="UI/Menu/VBoxContainer/play" to="UI/Menu/VBoxContainer" method="_on_play_pressed"]
 [connection signal="mouse_entered" from="UI/Menu/VBoxContainer/option" to="UI/Menu/VBoxContainer" method="_on_option_mouse_entered"]
 [connection signal="pressed" from="UI/Menu/VBoxContainer/option" to="UI/Menu/VBoxContainer" method="_on_option_pressed"]
+[connection signal="mouse_entered" from="UI/Menu/VBoxContainer/LeaderBoards" to="UI/Menu/VBoxContainer" method="_on_quit_mouse_entered"]
+[connection signal="pressed" from="UI/Menu/VBoxContainer/LeaderBoards" to="UI/Menu/VBoxContainer" method="_on_leader_boards_pressed"]
+[connection signal="mouse_entered" from="UI/Menu/VBoxContainer/Credit" to="UI/Menu/VBoxContainer" method="_on_quit_mouse_entered"]
+[connection signal="pressed" from="UI/Menu/VBoxContainer/Credit" to="UI/Menu/VBoxContainer" method="_on_credit_pressed"]
 [connection signal="mouse_entered" from="UI/Menu/VBoxContainer/quit" to="UI/Menu/VBoxContainer" method="_on_quit_mouse_entered"]
 [connection signal="pressed" from="UI/Menu/VBoxContainer/quit" to="UI/Menu/VBoxContainer" method="_on_quit_pressed"]
 [connection signal="value_changed" from="UI/Settings/opt/volume" to="UI/Settings/opt" method="_on_volume_value_changed"]
 [connection signal="toggled" from="UI/Settings/opt/mute" to="UI/Settings/opt" method="_on_mute_toggled"]
 [connection signal="item_selected" from="UI/Settings/opt/reso" to="UI/Settings/opt" method="_on_reso_item_selected"]
-[connection signal="mouse_entered" from="UI/Settings/opt/back" to="UI/Settings/opt" method="_on_back_mouse_entered"]
-[connection signal="pressed" from="UI/Settings/opt/back" to="UI/Settings/opt" method="_on_back_pressed"]
+[connection signal="pressed" from="UI/Settings/opt/Apply" to="UI/Settings/opt" method="_on_apply_pressed"]
+[connection signal="mouse_entered" from="UI/Settings/back" to="UI/Settings/opt" method="_on_back_mouse_entered"]
+[connection signal="pressed" from="UI/Settings/back" to="UI/Menu/VBoxContainer" method="_on_back_pressed"]
+[connection signal="pressed" from="UI/Credit/BackToMenu" to="UI/Menu/VBoxContainer" method="_on_back_to_menu_pressed"]
+[connection signal="pressed" from="UI/LeaderBoards/BackToMenu" to="UI/Menu/VBoxContainer" method="_on_back_to_menu2_pressed"]
+
+[editable path="UI/Credit"]
+[editable path="UI/LeaderBoards"]

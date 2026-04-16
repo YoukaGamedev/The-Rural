@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="The Rural"
+config/version="1.1.0"
 run/main_scene="res://intro.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 run/max_fps=60
@@ -23,15 +24,15 @@ config/icon="res://Icon.png"
 
 LoadingManager="*res://autoloads/LoadingManager.gd"
 GameManager="*res://gameM.gd"
+SoundManager="*res://autoloads/scenes/sound_manager.tscn"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/mode=3
-window/size/borderless=true
 window/stretch/mode="canvas_items"
-window/vsync/vsync_mode=0
+window/stretch/aspect="ignore"
 
 [editor]
 

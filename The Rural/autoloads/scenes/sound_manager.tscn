@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://bobx1mijwfw70"]
+
+[ext_resource type="Script" uid="uid://cio2t17nf5vpt" path="res://autoloads/SoundManager.gd" id="1_443vw"]
+[ext_resource type="AudioStream" uid="uid://33ehxogv84wl" path="res://assets/sfx/mixkit-select-click-1109.wav" id="2_ru7q5"]
+[ext_resource type="AudioStream" uid="uid://bjcu5w67n30qq" path="res://assets/sfx/mixkit-modern-technology-select-3124.wav" id="3_7aefl"]
+
+[node name="SoundManager" type="Node"]
+script = ExtResource("1_443vw")
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_ru7q5")
+
+[node name="mouseEnter" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_7aefl")
