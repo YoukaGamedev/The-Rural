@@ -1,4 +1,4 @@
-[gd_scene load_steps=99 format=4 uid="uid://en3tc0ah3uew"]
+[gd_scene load_steps=97 format=4 uid="uid://en3tc0ah3uew"]
 
 [ext_resource type="Texture2D" uid="uid://bhm0fy36roqmj" path="res://The Rural-01.png" id="1_1x75y"]
 [ext_resource type="FontFile" uid="uid://ccc3ckwdilkjy" path="res://assets/fonts/BBHHegarty-Regular.ttf" id="1_kek77"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://3rablbi2rpc2" path="res://assets/images/crediticon.png" id="8_82xsv"]
 [ext_resource type="Theme" uid="uid://b5kogayy05j1o" path="res://scenes/resources/themes/text.tres" id="9_efxa6"]
 [ext_resource type="PackedScene" uid="uid://cbx3ykhx5aca2" path="res://scenes/mainmenu/credit.tscn" id="10_2cqfq"]
+[ext_resource type="Theme" uid="uid://cy62mxvet2q0k" path="res://resources/themes/hsilder.tres" id="11_074og"]
 [ext_resource type="PackedScene" uid="uid://w4wtwsxlb34l" path="res://Boy.glb" id="12_dg77c"]
 [ext_resource type="PackedScene" uid="uid://deg3aay573jj5" path="res://Girl.glb" id="12_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://chmofnrc8esxv" path="res://scenes/mainmenu/leader_boards.tscn" id="13_getpj"]
@@ -24,23 +25,6 @@ border_width_left = 4
 border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg77c"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycdy4"]
-bg_color = Color(0, 0.80784315, 0.1764706, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w48qg"]
-bg_color = Color(7.123351e-06, 0.9697992, 0.3217706, 1)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xb7qs"]
 sky_top_color = Color(0, 0.65098, 0.917647, 1)
@@ -5276,6 +5260,7 @@ offset_bottom = -62.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("1_kek77")
+text = "1.0.0"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Menu"]
 layout_mode = 1
@@ -5284,20 +5269,21 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -118.51196
-offset_top = -87.0
-offset_right = 118.51196
-offset_bottom = 201.0
+offset_left = -168.5
+offset_top = -64.5
+offset_right = 168.5
+offset_bottom = 180.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/separation = 7
+theme_override_constants/separation = 10
 script = ExtResource("1_nh2if")
 
 [node name="play" type="Button" parent="UI/Menu/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("2_5vw27")
+theme_override_font_sizes/font_size = 30
 text = "Play"
 icon = ExtResource("2_1fexu")
 expand_icon = true
@@ -5305,6 +5291,7 @@ expand_icon = true
 [node name="option" type="Button" parent="UI/Menu/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("2_5vw27")
+theme_override_font_sizes/font_size = 30
 text = "Option"
 icon = ExtResource("3_0mm4b")
 expand_icon = true
@@ -5312,13 +5299,15 @@ expand_icon = true
 [node name="LeaderBoards" type="Button" parent="UI/Menu/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("2_5vw27")
-text = "HighLVL"
+theme_override_font_sizes/font_size = 30
+text = "Leaderboards"
 icon = ExtResource("7_cegan")
 expand_icon = true
 
 [node name="Credit" type="Button" parent="UI/Menu/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("2_5vw27")
+theme_override_font_sizes/font_size = 30
 text = "Credit"
 icon = ExtResource("8_82xsv")
 expand_icon = true
@@ -5326,6 +5315,7 @@ expand_icon = true
 [node name="quit" type="Button" parent="UI/Menu/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("2_5vw27")
+theme_override_font_sizes/font_size = 30
 text = "Quit"
 icon = ExtResource("4_j8axf")
 expand_icon = true
@@ -5342,9 +5332,9 @@ grow_vertical = 2
 [node name="ColorRect" type="ColorRect" parent="UI/Settings"]
 layout_mode = 0
 offset_left = 101.0
-offset_top = 155.0
+offset_top = 139.0
 offset_right = 1175.0
-offset_bottom = 525.0
+offset_bottom = 548.0
 color = Color(1, 0.627451, 0.18039216, 0.8235294)
 
 [node name="opt" type="VBoxContainer" parent="UI/Settings"]
@@ -5360,23 +5350,53 @@ offset_right = 517.5
 offset_bottom = 149.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 34
+theme_override_constants/separation = 10
 script = ExtResource("8_4c57u")
 
-[node name="Label2" type="Label" parent="UI/Settings/opt"]
+[node name="Music" type="VBoxContainer" parent="UI/Settings/opt"]
 layout_mode = 2
-theme = ExtResource("9_efxa6")
-text = "Volume :"
 
-[node name="volume" type="HSlider" parent="UI/Settings/opt"]
+[node name="Label" type="Label" parent="UI/Settings/opt/Music"]
 layout_mode = 2
-theme_override_constants/center_grabber = 1
-theme_override_styles/slider = SubResource("StyleBoxFlat_dg77c")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ycdy4")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_w48qg")
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="UI/Settings/opt/Music"]
+layout_mode = 2
+theme = ExtResource("11_074og")
 value = 10.0
-tick_count = 10
-ticks_position = 2
+
+[node name="SFX" type="VBoxContainer" parent="UI/Settings/opt"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/opt/SFX"]
+layout_mode = 2
+text = "Sound Effect"
+
+[node name="SFXSlider" type="HSlider" parent="UI/Settings/opt/SFX"]
+layout_mode = 2
+theme = ExtResource("11_074og")
+
+[node name="UI" type="VBoxContainer" parent="UI/Settings/opt"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/opt/UI"]
+layout_mode = 2
+text = "UI Sounds"
+
+[node name="UISlider" type="HSlider" parent="UI/Settings/opt/UI"]
+layout_mode = 2
+theme = ExtResource("11_074og")
+
+[node name="Ambient" type="VBoxContainer" parent="UI/Settings/opt"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/opt/Ambient"]
+layout_mode = 2
+text = "Ambient"
+
+[node name="AmbientSlider" type="HSlider" parent="UI/Settings/opt/Ambient"]
+layout_mode = 2
+theme = ExtResource("11_074og")
 
 [node name="mute" type="CheckBox" parent="UI/Settings/opt"]
 layout_mode = 2
@@ -5390,16 +5410,22 @@ text = "Graphic:"
 [node name="reso" type="OptionButton" parent="UI/Settings/opt"]
 layout_mode = 2
 selected = 2
-item_count = 3
-popup/item_0/text = "Low"
+item_count = 5
+popup/item_0/text = "Windowed"
 popup/item_0/id = 0
-popup/item_1/text = "Medium"
+popup/item_1/text = "Minimized"
 popup/item_1/id = 1
-popup/item_2/text = "HD"
+popup/item_2/text = "Maximized"
 popup/item_2/id = 2
+popup/item_3/text = "Fullscreen"
+popup/item_3/id = 3
+popup/item_4/text = "Exclusive Fullscreen"
+popup/item_4/id = 4
 
 [node name="Apply" type="Button" parent="UI/Settings/opt"]
 layout_mode = 2
+theme = ExtResource("2_5vw27")
+theme_override_font_sizes/font_size = 16
 text = "Apply Screen"
 
 [node name="back" type="Button" parent="UI/Settings"]
@@ -7166,6 +7192,7 @@ transform = Transform3D(0.8083699, -0.2059465, 0.5514746, 1.2402598e-08, 0.93680
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamMP3_tjrg4")
 autoplay = true
+bus = &"Music"
 
 [connection signal="mouse_entered" from="UI/Menu/VBoxContainer/play" to="UI/Menu/VBoxContainer" method="_on_play_mouse_entered"]
 [connection signal="pressed" from="UI/Menu/VBoxContainer/play" to="UI/Menu/VBoxContainer" method="_on_play_pressed"]
@@ -7177,7 +7204,10 @@ autoplay = true
 [connection signal="pressed" from="UI/Menu/VBoxContainer/Credit" to="UI/Menu/VBoxContainer" method="_on_credit_pressed"]
 [connection signal="mouse_entered" from="UI/Menu/VBoxContainer/quit" to="UI/Menu/VBoxContainer" method="_on_quit_mouse_entered"]
 [connection signal="pressed" from="UI/Menu/VBoxContainer/quit" to="UI/Menu/VBoxContainer" method="_on_quit_pressed"]
-[connection signal="value_changed" from="UI/Settings/opt/volume" to="UI/Settings/opt" method="_on_volume_value_changed"]
+[connection signal="value_changed" from="UI/Settings/opt/Music/MusicSlider" to="UI/Settings/opt" method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/opt/SFX/SFXSlider" to="UI/Settings/opt" method="_on_sfx_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/opt/UI/UISlider" to="UI/Settings/opt" method="_on_ui_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/opt/Ambient/AmbientSlider" to="UI/Settings/opt" method="_on_ambient_slider_value_changed"]
 [connection signal="toggled" from="UI/Settings/opt/mute" to="UI/Settings/opt" method="_on_mute_toggled"]
 [connection signal="item_selected" from="UI/Settings/opt/reso" to="UI/Settings/opt" method="_on_reso_item_selected"]
 [connection signal="pressed" from="UI/Settings/opt/Apply" to="UI/Settings/opt" method="_on_apply_pressed"]

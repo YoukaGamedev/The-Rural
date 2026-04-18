@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c77f77qwyefu8" path="res://object.gd" id="1_jrdoo"]
 [ext_resource type="AudioStream" uid="uid://cfffo7eygyhpd" path="res://assets/sfx/crickets-395138.mp3" id="2_0i3lm"]
-[ext_resource type="AudioStream" uid="uid://ubgfrqkf5i5j" path="res://assets/sfx/retro-coin-4-236671.mp3" id="3_0i3lm"]
+[ext_resource type="AudioStream" uid="uid://ubgfrqkf5i5j" path="res://assets/retro-coin-4-236671.mp3" id="3_0i3lm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4h1ad"]
 size = Vector3(3.03662, 1, 1.21413)
@@ -513,7 +513,7 @@ mesh = SubResource("ArrayMesh_yi4e4")
 skeleton = NodePath("")
 
 [node name="Plane_097" type="MeshInstance3D" parent="Crickers"]
-transform = Transform3D(0.26148733, -0.079571314, 0.011276692, 0.007023703, -0.015610891, -0.27302265, 0.08005902, 0.26126397, -0.012879027, -0.377758, 0.0721561, 0.388341)
+transform = Transform3D(0.26148745, -0.079570875, 0.011276683, 0.0070237177, -0.015610884, -0.27302265, 0.08005858, 0.2612641, -0.012879035, -0.377758, 0.0721561, 0.388341)
 mesh = SubResource("ArrayMesh_um6jq")
 skeleton = NodePath("")
 
@@ -528,7 +528,7 @@ mesh = SubResource("ArrayMesh_2hfxn")
 skeleton = NodePath("")
 
 [node name="Plane_101" type="MeshInstance3D" parent="Crickers"]
-transform = Transform3D(-0.5435572, -0.31268534, -0.007720938, 0.31308216, -0.5426581, -0.015233044, 0.0018778892, -0.03503863, 0.3048224, -0.766633, -0.0305238, -0.0857843)
+transform = Transform3D(-0.5435572, -0.31268534, -0.0077209226, 0.31308216, -0.5426581, -0.015233027, 0.0018778996, -0.035038587, 0.3048224, -0.766633, -0.0305238, -0.0857843)
 mesh = SubResource("ArrayMesh_p8nbh")
 skeleton = NodePath("")
 
@@ -538,7 +538,7 @@ mesh = SubResource("ArrayMesh_5hwoa")
 skeleton = NodePath("")
 
 [node name="Plane_103" type="MeshInstance3D" parent="Crickers"]
-transform = Transform3D(0.8957093, 0.04657846, 0, -0.04657846, 0.8957093, 0, 0, 0, 0.436537, -1.2382, 0.33371, 0)
+transform = Transform3D(0.89570934, 0.046578467, 0, -0.046578467, 0.89570934, 0, 0, 0, 0.436537, -1.2382, 0.33371, 0)
 mesh = SubResource("ArrayMesh_hhfnj")
 skeleton = NodePath("")
 
@@ -553,8 +553,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("2_0i3lm")
 autoplay = true
+bus = &"Ambient"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_0i3lm")
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

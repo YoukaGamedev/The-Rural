@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3 uid="uid://cqwmem1tktwnf"]
+
+[ext_resource type="Script" uid="uid://bxw632y2kkuao" path="res://scripts/gameplay/win_screen.gd" id="1_1mme2"]
+[ext_resource type="FontFile" uid="uid://ccc3ckwdilkjy" path="res://assets/fonts/BBHHegarty-Regular.ttf" id="1_2p0bf"]
+[ext_resource type="Theme" uid="uid://kmoyi8gddoyj" path="res://scenes/resources/themes/main.tres" id="2_1mme2"]
+[ext_resource type="Texture2D" uid="uid://cc1ds3y07jvwg" path="res://New Project 23 [638D6F5].png" id="3_vrw4p"]
+[ext_resource type="Texture2D" uid="uid://cb2yo1p36nluu" path="res://New Project 23 [BCFF090].png" id="4_o63lx"]
+[ext_resource type="Texture2D" uid="uid://yxt16dqjvk3e" path="res://New Project 23 [2138A86].png" id="5_lf3xh"]
+[ext_resource type="AudioStream" uid="uid://tw70myc651of" path="res://assets/sfx/bithuh-pop-win-casino-winning-398059.mp3" id="7_vrw4p"]
+
+[node name="WinScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1mme2")
+
+[node name="bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.43137255)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -201.0
+offset_right = 315.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(6.112605e-06, 0.87869024, 0.19547641, 1)
+theme_override_fonts/font = ExtResource("1_2p0bf")
+theme_override_font_sizes/font_size = 70
+text = "You Win"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -348.5
+offset_right = 348.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Menu" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_1mme2")
+theme_override_font_sizes/font_size = 30
+text = "Menu"
+icon = ExtResource("3_vrw4p")
+
+[node name="Restart" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_1mme2")
+theme_override_font_sizes/font_size = 30
+text = "Restart"
+icon = ExtResource("4_o63lx")
+
+[node name="Next" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_1mme2")
+theme_override_font_sizes/font_size = 30
+text = "Next"
+icon = ExtResource("5_lf3xh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_vrw4p")
+
+[connection signal="pressed" from="HBoxContainer/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="HBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="HBoxContainer/Next" to="." method="_on_next_pressed"]

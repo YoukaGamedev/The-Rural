@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://b3umarlcwdrrs"]
 
-[ext_resource type="Script" path="res://scenes/player_3d.gd" id="1_tkijd"]
+[ext_resource type="Script" uid="uid://de368f00n2044" path="res://scenes/player_3d.gd" id="1_tkijd"]
 [ext_resource type="PackedScene" uid="uid://bbsnpdbprygep" path="res://scenes/Body.tscn" id="1_yt6c2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d2st8"]

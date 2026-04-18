@@ -10,7 +10,8 @@ func _ready():
 
 func _input(event):
 	if event.is_action_pressed("ui_accept"):
-		get_tree().change_scene_to_file("res://main.tscn")
+		get_tree().change_scene_to_file("res://scenes/intro/intro_2.tscn")
 
 func _on_video_finished():
-	get_tree().change_scene_to_file("res://main.tscn")
+	await get_tree().create_timer(1).timeout
+	get_tree().change_scene_to_file("res://scenes/intro/intro_2.tscn")

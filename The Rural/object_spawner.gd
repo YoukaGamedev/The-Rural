@@ -11,6 +11,7 @@ var used_points: Dictionary = {} # marker : object
 
 var timer := 0.0
 var next_spawn_time := 1.0
+var current_object = null
 
 func _ready():
 	randomize()
@@ -25,7 +26,8 @@ func _process(delta):
 	if not auto_spawn:
 		return
 	
-	if free_points.is_empty():
+	# 🔥 kalau masih ada object, jangan spawn
+	if current_object != null:
 		return
 	
 	timer += delta
@@ -38,6 +40,9 @@ func spawn_object():
 	if spawn_scene == null:
 		return
 	
+	if current_object != null:
+		return
+	
 	if free_points.is_empty():
 		return
 	
@@ -48,17 +53,25 @@ func spawn_object():
 	obj.global_position = point.global_position
 	obj.scale = spawn_scale
 	
-	# hubungkan object dengan spawner
 	obj.spawn_point = point
 	obj.spawner = self
 	
 	get_tree().current_scene.add_child(obj)
+	
 	used_points[point] = obj
+	current_object = obj # 🔥 simpan object aktif
 
 func release_point(point: Marker3D):
 	if used_points.has(point):
+		var obj = used_points[point]
+		
+		if obj == current_object:
+			current_object = null
+		
 		used_points.erase(point)
 		free_points.append(point)
+		
+		timer = 0 # reset timer biar nunggu lagi
 
 func _set_next_spawn_time():
 	next_spawn_time = randf_range(min_spawn_delay, max_spawn_delay)

@@ -1,6 +1,10 @@
 extends VBoxContainer
 
-var selected_resolution: Vector2i = Vector2i(1280, 720)
+var selected_mode := DisplayServer.WINDOW_MODE_FULLSCREEN
+var bus_music := AudioServer.get_bus_index("Music")
+var bus_sfx := AudioServer.get_bus_index("SFX")
+var bus_ui := AudioServer.get_bus_index("UI")
+var bus_ambient := AudioServer.get_bus_index("Ambient")
 
 @onready var menu: Control = $"../../Menu"
 @onready var settings: Control = $".."
@@ -9,6 +13,11 @@ var selected_resolution: Vector2i = Vector2i(1280, 720)
 
 func _ready() -> void:
 	connect_buttons(self)
+	
+	$Music/MusicSlider.value = 100
+	$SFX/SFXSlider.value = 100
+	$UI/UISlider.value = 100
+	$Ambient/AmbientSlider.value = 100
 
 func connect_buttons(node):
 	for child in node.get_children():
@@ -36,8 +45,14 @@ func _on_back_pressed():
 	settings.visible = false
 	menu.visible = true
 
-func _on_volume_value_changed(value):
-	AudioServer.set_bus_volume_db(0,value/5)
+func set_volume(bus, value):
+	var normalized = value / 100.0
+	
+	if normalized <= 0:
+		AudioServer.set_bus_volume_db(bus, -80) # mute total
+	else:
+		var db = linear_to_db(normalized)
+		AudioServer.set_bus_volume_db(bus, db)
 
 func _on_mute_toggled(toggled_on):
 	await get_tree().create_timer(0.1).timeout
@@ -46,13 +61,32 @@ func _on_mute_toggled(toggled_on):
 func _on_reso_item_selected(index):
 	match index:
 		0:
-			selected_resolution = Vector2i(1280, 720)
+			selected_mode = DisplayServer.WINDOW_MODE_WINDOWED
 		1:
-			selected_resolution = Vector2i(1300, 820)
+			selected_mode = DisplayServer.WINDOW_MODE_MINIMIZED
 		2:
-			selected_resolution = Vector2i(1400, 940)
+			selected_mode = DisplayServer.WINDOW_MODE_MAXIMIZED
+		3:
+			selected_mode = DisplayServer.WINDOW_MODE_FULLSCREEN
+		4:
+			selected_mode = DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 
 func _on_apply_pressed() -> void:
 	SoundManager.play_click()
 	
-	DisplayServer.window_set_size(selected_resolution)
+	DisplayServer.window_set_mode(selected_mode)
+
+func _on_music_slider_value_changed(value: float) -> void:
+	set_volume(bus_music, value)
+
+
+func _on_sfx_slider_value_changed(value: float) -> void:
+	set_volume(bus_sfx, value)
+
+
+func _on_ui_slider_value_changed(value: float) -> void:
+	set_volume(bus_ui, value)
+
+
+func _on_ambient_slider_value_changed(value: float) -> void:
+	set_volume(bus_ambient, value)

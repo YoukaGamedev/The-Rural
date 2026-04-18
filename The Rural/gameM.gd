@@ -1,12 +1,14 @@
 extends Node
 
+signal win_triggered
+
 # ===== DATA =====
 var coins := 0
 var level := 1
-var target_coins := 5
+var target_coins := 3
 var current_map := 0
-
 var high_level := 1
+var has_seen_tutorial := false
 var save_path := "user://save.dat"
 
 const MAPS := [
@@ -42,13 +44,12 @@ func level_up():
 	emit_signal("level_changed", level)
 	emit_signal("coins_changed", coins)
 	
-	# 🔥 UPDATE HIGH LEVEL
 	if level > high_level:
 		high_level = level
 		emit_signal("highlevel_changed", high_level)
 		save_data()
 	
-	next_map()
+	emit_signal("win_triggered") # 🔥 GANTI INI
 
 # ===== MAP =====
 func next_map():
@@ -57,6 +58,12 @@ func next_map():
 	
 	get_tree().change_scene_to_file("res://loading.tscn")
 	LoadingManager.load_scene(MAPS[current_map])
+
+func show_win():
+	var win = $ui/WinScreen
+	win.visible = true
+	
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 # ===== SAVE =====
 func save_data():

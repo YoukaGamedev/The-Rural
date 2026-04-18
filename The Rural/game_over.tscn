@@ -1,14 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://bjokhsvi7lupb"]
+[gd_scene load_steps=6 format=3 uid="uid://bjokhsvi7lupb"]
 
 [ext_resource type="Script" uid="uid://csgp1d3rhgbcc" path="res://gameOver.gd" id="1_jjmve"]
 [ext_resource type="FontFile" uid="uid://ccc3ckwdilkjy" path="res://assets/fonts/BBHHegarty-Regular.ttf" id="2_28vn7"]
-[ext_resource type="Texture2D" uid="uid://cd00vk4wgevjk" path="res://pot.jpg" id="2_k2vha"]
 [ext_resource type="Texture2D" uid="uid://cb2yo1p36nluu" path="res://New Project 23 [BCFF090].png" id="2_kcgx2"]
 [ext_resource type="Texture2D" uid="uid://cc1ds3y07jvwg" path="res://New Project 23 [638D6F5].png" id="3_ht171"]
 [ext_resource type="Theme" uid="uid://kmoyi8gddoyj" path="res://scenes/resources/themes/main.tres" id="3_k2vha"]
-[ext_resource type="AudioStream" uid="uid://b0413fpdrljk4" path="res://mixkit-player-losing-or-failing-2042.wav" id="4_u8mpe"]
-[ext_resource type="AudioStream" uid="uid://33ehxogv84wl" path="res://assets/sfx/mixkit-select-click-1109.wav" id="8_3u7xm"]
-[ext_resource type="AudioStream" uid="uid://bjcu5w67n30qq" path="res://assets/sfx/mixkit-modern-technology-select-3124.wav" id="9_woa3c"]
 
 [node name="gameOver" type="Control"]
 layout_mode = 3
@@ -19,15 +15,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jjmve")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_k2vha")
-
 [node name="bg" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -35,7 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.78431374)
+color = Color(0, 0, 0, 0.43137255)
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
@@ -50,6 +37,7 @@ offset_right = 315.0
 offset_bottom = -105.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.9748114, 0.08861963, 0, 1)
 theme_override_fonts/font = ExtResource("2_28vn7")
 theme_override_font_sizes/font_size = 70
 text = "Game Over"
@@ -93,16 +81,6 @@ theme_override_font_sizes/font_size = 40
 text = "Quit"
 icon = ExtResource("3_ht171")
 expand_icon = true
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("4_u8mpe")
-autoplay = true
-
-[node name="MixkitSelectClick1109" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("8_3u7xm")
-
-[node name="MixkitModernTechnologySelect3124" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("9_woa3c")
 
 [connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

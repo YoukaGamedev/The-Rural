@@ -31,4 +31,5 @@ func _on_body_entered(body):
 
 func _collect():
 	GameManager.add_coin(1)
+	spawner.release_point(spawn_point)
 	queue_free()

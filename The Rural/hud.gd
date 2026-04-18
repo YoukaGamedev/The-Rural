@@ -1,6 +1,6 @@
 extends Control
 
-@onready var coin_label: Label = $ColorRect2/coinS
+@onready var coin_label: Label = $ColorRect4/coinS
 @onready var level_label: Label = $Level
 
 func _ready():

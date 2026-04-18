@@ -1,5 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://vrw78q7clogi"]
-
-[ext_resource type="PackedScene" uid="uid://xbskvrjf021o" path="res://Farmer.glb" id="1_y25xj"]
-
-[node name="Farmer" instance=ExtResource("1_y25xj")]

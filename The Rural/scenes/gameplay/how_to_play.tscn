@@ -1,0 +1,444 @@
+[gd_scene load_steps=12 format=3 uid="uid://da4j61nno1d02"]
+
+[ext_resource type="Script" uid="uid://cy4ljkyt8qul4" path="res://scripts/gameplay/how_to_play.gd" id="1_k0o03"]
+[ext_resource type="Texture2D" uid="uid://cfnkv5pbnecoe" path="res://assets/images/Screenshot (297).png" id="2_i0jvk"]
+[ext_resource type="Texture2D" uid="uid://dijhcvdhqg4e5" path="res://assets/images/Screenshot (298).png" id="3_i8ska"]
+[ext_resource type="Texture2D" uid="uid://c5uoyqtghvkbq" path="res://assets/images/arrow_back_2_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" id="3_w5n2m"]
+[ext_resource type="Theme" uid="uid://b5kogayy05j1o" path="res://scenes/resources/themes/text.tres" id="3_wpqxw"]
+[ext_resource type="Texture2D" uid="uid://c0uupuvgq0ovh" path="res://assets/images/skip_next_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" id="4_i0jvk"]
+[ext_resource type="Texture2D" uid="uid://cbkd588a6h52g" path="res://assets/images/Screenshot (299).png" id="4_wpqxw"]
+[ext_resource type="Texture2D" uid="uid://2ppjxitcehys" path="res://assets/images/Screenshot (300).png" id="5_5jp2t"]
+[ext_resource type="Texture2D" uid="uid://kpglci61ibpf" path="res://assets/images/download.png" id="6_5jp2t"]
+[ext_resource type="Theme" uid="uid://kmoyi8gddoyj" path="res://scenes/resources/themes/main.tres" id="7_5jp2t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i8ska"]
+bg_color = Color(0, 0.67058825, 0.14117648, 0.76862746)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HowToPlay" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k0o03")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.33333334)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.0
+offset_top = -281.0
+offset_right = 263.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_i8ska")
+
+[node name="Preview" type="Control" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 104.0
+offset_top = 9.0
+offset_right = -97.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Page1" type="Panel" parent="Panel/Preview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Preview/Page1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.0
+offset_top = -227.0
+offset_right = 151.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_i0jvk")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Panel/Preview/Page1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 1.5
+offset_right = 154.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+theme_override_colors/font_color = Color(1, 0.44373423, 0.08245779, 1)
+theme_override_font_sizes/font_size = 24
+text = "Prologue"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Panel/Preview/Page1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 53.0
+offset_right = 154.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+text = "Kau adalah seorang Bocah yang memiliki penampilan kecil dan memakai topi merah, dia tersesat dan tak tahu arah jalan pulang... 
+Bercanda"
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Page2" type="Panel" parent="Panel/Preview"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Preview/Page2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.0
+offset_top = -227.0
+offset_right = 151.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_i8ska")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Panel/Preview/Page2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 1.5
+offset_right = 154.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+theme_override_colors/font_color = Color(1, 0.44373423, 0.08245779, 1)
+theme_override_font_sizes/font_size = 24
+text = "Job"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Panel/Preview/Page2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 53.0
+offset_right = 154.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+text = "Sebagai bocah yang suka berpetualang, kau memiliki hewan favorit yaitu jangkrik, tangkap semua jangkrik untuk bisa memenangkan game ini"
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Page3" type="Panel" parent="Panel/Preview"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Preview/Page3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.0
+offset_top = -227.0
+offset_right = 151.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_wpqxw")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Panel/Preview/Page3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 1.5
+offset_right = 154.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+theme_override_colors/font_color = Color(1, 0.44373423, 0.08245779, 1)
+theme_override_font_sizes/font_size = 24
+text = "Obstacle"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Panel/Preview/Page3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 53.0
+offset_right = 154.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+text = "Tetapi hati-hati dengan keberadaan para penduduk yang suka berlalu lalang, hindari dan jangan sampai menabrak mereka, awas jangan sampai terjatuh ke air"
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Page5" type="Panel" parent="Panel/Preview"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Preview/Page5"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.0
+offset_top = -227.0
+offset_right = 151.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_5jp2t")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Panel/Preview/Page5"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 1.5
+offset_right = 154.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+theme_override_colors/font_color = Color(1, 0.44373423, 0.08245779, 1)
+theme_override_font_sizes/font_size = 24
+text = "Controls"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Panel/Preview/Page5"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 53.0
+offset_right = 154.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+text = "WASD        =       Move
+SPACE       =       Jump
+TAB                =       Change POV
+ESC               =       Pause"
+
+[node name="Page4" type="Panel" parent="Panel/Preview"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Preview/Page4"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.0
+offset_top = -227.0
+offset_right = 151.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_5jp2t")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Panel/Preview/Page4"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 1.5
+offset_right = 154.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+theme_override_colors/font_color = Color(1, 0.44373423, 0.08245779, 1)
+theme_override_font_sizes/font_size = 24
+text = "Level System"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Panel/Preview/Page4"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 53.0
+offset_right = 154.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_wpqxw")
+text = "Game ini juga memiliki sistem level, dimana semakin tinggi level nya maka akan semakin sulit juga game nya
+
+Enjoy The Game!"
+horizontal_alignment = 3
+autowrap_mode = 3
+
+[node name="Prev" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -252.0
+offset_top = -44.0
+offset_right = -181.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_5jp2t")
+theme_override_font_sizes/font_size = 17
+text = "Prev"
+icon = ExtResource("3_w5n2m")
+
+[node name="Next" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 183.0
+offset_top = -44.0
+offset_right = 256.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_5jp2t")
+theme_override_font_sizes/font_size = 17
+text = "Next"
+icon = ExtResource("4_i0jvk")
+
+[node name="Close" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -161.5
+offset_top = -40.0
+offset_right = 161.5
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("7_5jp2t")
+theme_override_font_sizes/font_size = 17
+text = "Close"
+
+[connection signal="pressed" from="Panel/Prev" to="." method="_on_prev_pressed"]
+[connection signal="pressed" from="Panel/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Panel/Close" to="." method="_on_close_pressed"]
